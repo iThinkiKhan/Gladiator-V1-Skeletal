@@ -4,6 +4,8 @@ Values below come from the firmware source (`firmware/src/BoardConfig.h`) and be
 
 ## Power
 
+The full power design (three domains, star ground, charging, switch) is in [`POWER.md`](POWER.md). The notes below are the wiring details.
+
 - Open 4 x 18650 holder (series), with a battery-management board, a USB-C charger module (charges in place through a port at the front) and XT30 power connectors, all in the under-deck power cassette. Power switch and fuse in the battery lead (fuse rating not recorded here: size it for your motors and drivers).
 - Motor power goes to the BTS7960 boards directly from battery voltage. Never power the motors from USB.
 - A buck converter in the power cassette makes the 5 V servo rail (its model and rating are not recorded in the project files: pick one that covers both servos stalling plus the logic). The S3 ground, both driver logic grounds and the battery ground **must be common**.

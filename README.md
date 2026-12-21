@@ -11,6 +11,24 @@ This is **Gladiator V1**: the first complete build, and the reason for the name.
 | ![front](photos/front.jpg) | ![three-quarter](photos/three-quarter.jpg) |
 | ![top](photos/top-down.jpg) | ![rear left](photos/rear-left-high.jpg) |
 
+## Highlights
+
+**1. A power system built properly** ([details](docs/POWER.md))
+
+- **Three separate power domains:** the always-live pack and charging side, switched drive power through a fuse and a power monitor, and a regulated 5 V rail for logic, servos and the masthead.
+- **A single star ground** at the BMS output. Every return meets at one point.
+- **Charging with the switch off.** A USB-C 4S charger and BMS in a printed under-deck cassette charge the pack in place while the robot is completely off.
+- **Reliable switch-on.** The switch is in a rigid holder bolted to the frame.
+- **Serviceable.** Every board in the cassette sits on heat-set inserts and screws and can come out on its own.
+
+![Power architecture](docs/images/power-architecture.svg)
+
+**2. Balance and assisted driving** ([details](docs/DRIVING_AND_BALANCE.md))
+
+- **A balanced mast.** The head's tilt axis sits over the mast, with a compact tilt receiver and a stiff neck. The robot has not tipped since the final mast was installed.
+- **Anti-tip drive control.** Soft-start ramps, slower reversals and ramp-down on release keep a top-heavy robot upright.
+- **Three drive modes.** Manual, Assisted (IMU heading hold, turn control, tilt-limited speed, straight-line trim) and Precision for slow careful moves.
+
 ## What it is
 
 - **Drive:** two geared motors on a tracked aluminium chassis, each driven by a BTS7960 H-bridge board, powered from an open 4 x 18650 holder with a printed under-deck power cassette (BMS, USB-C charger, power monitor and servo buck).
@@ -29,6 +47,8 @@ How it got here (the early frame, rails, deck and mast iterations) is told in th
 | [`cad/stl/`](cad/stl) | Every printed part on the finished robot, as STL, grouped into `chassis/`, `power-cassette/`, `mast/` and `head/`. |
 | [`cad/reference-model/`](cad/reference-model) | The full FreeCAD assembly of the robot (parts, electronics, wiring envelopes). |
 | [`firmware/`](firmware) | PlatformIO source for the S3 (`src/`), the C6 gateway (`gateway/`) and the ESP32-CAM head (`cam/`), the shared protocol headers (`shared/`), host tests and bench tools. |
+| [`docs/POWER.md`](docs/POWER.md) | The power system: three domains, star ground, charging, switch, masthead power. |
+| [`docs/DRIVING_AND_BALANCE.md`](docs/DRIVING_AND_BALANCE.md) | Mast balance and the assisted-driving firmware. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the system fits together and why. |
 | [`docs/PARTS.md`](docs/PARTS.md) | Printed-part list with what each does, and the parts you have to buy. |
 | [`docs/ELECTRONICS.md`](docs/ELECTRONICS.md) | Pin map, power and I2C notes, head wiring. |
