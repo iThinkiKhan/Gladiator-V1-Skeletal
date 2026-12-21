@@ -15,9 +15,9 @@ This is **Gladiator V1**: the first complete build, and the reason for the name.
 
 **1. A power system built properly** ([details](docs/POWER.md))
 
-- **Isolated supplies.** One fuse, one switch and one power monitor feed everything, then four independent branches: drive, logic 5 V, a larger adjustable servo buck, and a separate battery line up the mast to its own 5 V buck. Each has an independent return.
-- **A single star ground** at the BMS output. Every independent return meets at one point.
-- **Charging with the switch off.** A USB-C 4S charger and BMS in a printed under-deck cassette charge the pack in place while the robot is completely off.
+- **Isolated supplies.** One fuse, one switch and one power monitor feed everything, then four separate branches: drive, logic 5 V, a dedicated adjustable servo buck, and a separate battery line up the mast to its own local 5 V.
+- **A single star ground** at the BMS P- output, with four direct returns (charger, power board, servo buck, INA226) and the servo return kept separate.
+- **Charging with the robot off.** The master switch is a changeover: OFF / CHARGE connects only the USB-C 4S charger, ON / RUN connects only the loads, so the pack charges in place and the charger never touches the running robot. The [KiCad schematic](electronics/power-rebuild) is included.
 - **Reliable switch-on.** The switch is in a rigid holder bolted to the frame.
 - **Serviceable.** Every board in the cassette sits on heat-set inserts and screws and can come out on its own.
 

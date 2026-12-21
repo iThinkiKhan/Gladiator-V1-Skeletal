@@ -1,0 +1,31 @@
+id,circuit,from,to,net,evidence,note
+B01,Cell taps,BT1.B0,U11.B0,CELL_NEG,Reported,Cell-side 0 V
+B02,Cell taps,BT1.B1,U11.B1,CELL_TAP_1,Reported,Cumulative 3.90 V
+B03,Cell taps,BT1.B2,U11.B2,CELL_TAP_2,Reported,Cumulative 7.74 V
+B04,Cell taps,BT1.B3,U11.B3,CELL_TAP_3,Reported,Cumulative 11.60 V
+B05,Cell taps,BT1.B4,U11.B4,CELL_POS,Reported,Cumulative 15.39 V; P+ matched B4 in the prior reading
+P01,Fused pack,U11.P_PLUS,F1.PACK,CELL_POS,Reported,Only reported outgoing lead at P+
+P02,Fused pack,F1.SWITCH,SW1.COM,FUSED_PACK,Check terminal,Jim called the landing switch GND; confirm that it is COM by continuity
+C01,Charge,SW1.OFF_CHARGE,U12.BAT,CHARGE_BAT,Reported,Switch OFF selects the charger
+R01,P-minus return,U12.GND,U11.P_MINUS,BMS_P_MINUS,Reported,Charger return 1 of 4
+P03,Run,SW1.ON_RUN,U5.CURRENT_PLUS,RUN_TO_SHUNT,Reported,Switch ON selects INA shunt input
+P04,Main PDB pair,U5.CURRENT_MINUS,J6.MAIN_POS,VBATT_MONITORED,Reported,New main-power pair routed up through lower deck
+R02,Main PDB pair,J6.MAIN_GND,U11.P_MINUS,BMS_P_MINUS,Reported,Main PDB return 2 of 4; verify P-minus pad
+S01,Servo buck input,U5.CURRENT_MINUS,U13.IN_PLUS,VBATT_MONITORED,Reported,Branches at the monitored positive node
+R03,P-minus return,U13.IN_MINUS,U11.P_MINUS,BMS_P_MINUS,Reported,Servo buck input return 3 of 4
+I01,INA sense,U5.CURRENT_MINUS,U5.V_PLUS,VBATT_MONITORED,Reported,Load-side voltage tap
+R04,INA sense,U5.V_MINUS,U11.P_MINUS,BMS_P_MINUS,Reported,INA voltage-sense return 4 of 4; logic ground tie open for verification
+S02,Servo PDB pair,U13.OUT_PLUS,J10.IN_POS,SERVO_VOUT,Reported,New regulated supply pair routed up through lower deck
+S03,Servo PDB pair,U13.OUT_MINUS,J10.IN_GND,SERVO_RETURN,Reported,"Dedicated servo return, separate at the PDB"
+D01,Main PDB drive capacitor,J6.DRIVE_POS,C1.PLUS,VBATT_MONITORED,Reported,330 uF / 25 V on the motor supply; exact landing untraced
+D02,Main PDB drive capacitor,J6.DRIVE_GND,C1.MINUS,BMS_P_MINUS,Reported,Shared return for the motor supply; exact landing untraced
+S04,Servo bulk capacitor,J10.BLUE_ROW,C3.PLUS,SERVO_VOUT,Reported,680 uF / 16 V; polarized
+S05,Servo bulk capacitor,J10.RETURN_ROW,C3.MINUS,SERVO_RETURN,Reported,Local servo return
+L01,Existing logic supply,J6.DRIVE_POS,U10.IN_PLUS,VBATT_MONITORED,Carryover,Functional feed; trace exact tap and contacts
+L02,Existing logic supply,J6.LOGIC_GND,U10.IN_MINUS,BMS_P_MINUS,Carryover,Shared return; trace original input connection
+L03,Existing logic supply,U10.OUT_PLUS,J6.LOGIC_POS,LOGIC_5V,Carryover,Existing yellow 5 V row
+L04,Existing logic supply,U10.OUT_MINUS,J6.LOGIC_GND,BMS_P_MINUS,Carryover,Shared PDB ground
+M01,Body-side mast takeoff,J6.DRIVE_POS,J11.VBATT,VBATT_MONITORED,Reported,Reinforced VBATT bus; new mast takeoff beside drive feeds
+M02,Body-side mast takeoff,J6.MAIN_GND,J11.SHARED_GND,BMS_P_MINUS,Reported,Cross-board return to shared GND; Jim confirmed masthead PDB converted on 2026-12-14
+M03,Masthead PDB capacitor,J12.LOCAL_5V,C2.PLUS,MAST_5V,Reported,Jim added a 470 uF / 16 V capacitor across the local rails on 2026-12-14
+M04,Masthead PDB capacitor,J12.LOCAL_GND,C2.MINUS,MAST_GND,Reported,Local mast PCB ground

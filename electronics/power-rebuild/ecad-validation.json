@@ -1,0 +1,42 @@
+{
+  "tool": "10.0.8",
+  "native_netlist_matches": true,
+  "terminals": 53,
+  "nets": 15,
+  "point_to_point_records": 30,
+  "direct_p_minus_returns": [
+    "J6.MAIN_GND",
+    "U12.GND",
+    "U13.IN_MINUS",
+    "U5.V_MINUS"
+  ],
+  "switch_states": {
+    "OFF/CHARGE": [
+      "COM",
+      "OFF_CHARGE"
+    ],
+    "ON/RUN": [
+      "COM",
+      "ON_RUN"
+    ]
+  },
+  "erc_violations": 0,
+  "capacitors": {
+    "C1": {
+      "value": "330 uF / 25 V",
+      "positive": "VBATT_MONITORED",
+      "negative": "BMS_P_MINUS"
+    },
+    "C2": {
+      "value": "470 uF / 16 V",
+      "positive": "MAST_5V",
+      "negative": "MAST_GND"
+    },
+    "C3": {
+      "value": "680 uF / 16 V",
+      "positive": "SERVO_VOUT",
+      "negative": "SERVO_RETURN"
+    }
+  },
+  "scope": "Schematic connectivity and schedule only. Switch continuity, polarity and hardware ratings remain open."
+}

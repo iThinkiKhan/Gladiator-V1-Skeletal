@@ -6,9 +6,9 @@ Values below come from the firmware source (`firmware/src/BoardConfig.h`) and be
 
 The full power design (isolated branches, star ground, charging, switch) is in [`POWER.md`](POWER.md). The notes below are the wiring details.
 
-- Open 4 x 18650 holder (series), with a battery-management board, a USB-C charger module (charges in place through a port at the front) and XT30 power connectors, all in the under-deck power cassette. The main fuse sits ahead of the power switch and the INA226, so it protects everything (rating not recorded here: size it for your motors and drivers).
+- Open 4 x 18650 holder (series), with a battery-management board, a USB-C charger module (charges in place through a port at the front) and XT30 power connectors, all in the under-deck power cassette. The main fuse sits straight after the BMS P+ output, ahead of the changeover switch and the INA226, so it protects everything (rating not recorded here: size it for your motors and drivers).
 - Motor power goes to the BTS7960 boards directly from battery voltage. Never power the motors from USB.
-- The servos have their own larger buck converter in the power cassette, on an adjustable 5 V line with its own fuse and an independent return (model and rating not recorded: pick one that covers both servos stalling). The logic 5 V is made by the original power board, also with an independent return. The masthead has its own battery-voltage line and its own 5 V buck. All returns meet at the star ground (BMS P-), so logic grounds are common at that one point and nowhere else. See [`POWER.md`](POWER.md).
+- The servos have their own dedicated adjustable buck converter, with its own pair of wires to a servo bank on the power board and a separate return. The logic 5 V is made by the original power board's buck, which was kept. The masthead gets a battery-voltage line from its own connector and makes its own local 5 V. Every branch ultimately returns to the star ground at BMS P-. Model numbers and ratings are not recorded. See [`POWER.md`](POWER.md) and [`../electronics/power-rebuild/`](../electronics/power-rebuild).
 - An INA226 with a 0.002 ohm shunt, also in the cassette, monitors battery voltage and current. Its I2C address is auto-detected over 0x40-0x4F.
 
 ## Motor drivers (S3 GPIO)

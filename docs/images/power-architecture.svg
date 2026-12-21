@@ -1,72 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Arial, Helvetica, sans-serif" font-size="14">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
     <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
   </defs>
-  <rect width="960" height="620" fill="#ffffff"/>
-  <text x="480" y="28" text-anchor="middle" font-size="18" font-weight="bold">Gladiator V1 power: separate 5 V subsystems, independent returns, one star ground</text>
+  <rect width="960" height="640" fill="#ffffff"/>
+  <text x="480" y="28" text-anchor="middle" font-size="18" font-weight="bold">Gladiator V1 power: switch selects charge or run, four branches, star ground at BMS P-</text>
 
-  <!-- pack and charging -->
-  <rect x="20" y="50" width="230" height="400" rx="10" fill="#fdf2e9" stroke="#e67e22"/>
-  <text x="135" y="72" text-anchor="middle" font-weight="bold" fill="#a04000">PACK AND CHARGING</text>
-  <rect x="38" y="90" width="194" height="50" rx="6" fill="#fff" stroke="#e67e22"/>
-  <text x="135" y="112" text-anchor="middle">4S 18650 pack</text><text x="135" y="130" text-anchor="middle" font-size="12">open holder on the deck</text>
-  <rect x="38" y="190" width="194" height="60" rx="6" fill="#fff" stroke="#e67e22"/>
-  <text x="135" y="212" text-anchor="middle">4S 40A BMS</text><text x="135" y="230" text-anchor="middle" font-size="12">P- output = star ground feed</text>
-  <rect x="38" y="330" width="194" height="60" rx="6" fill="#fff" stroke="#e67e22"/>
-  <text x="135" y="352" text-anchor="middle">USB-C 4S charger</text><text x="135" y="370" text-anchor="middle" font-size="12">ahead of the switch</text>
-  <text x="135" y="415" text-anchor="middle" font-size="12">charges with the robot OFF</text>
-  <line x1="135" y1="140" x2="135" y2="190" stroke="#c0392b" stroke-width="3"/>
+  <!-- pack + BMS + fuse + switch column -->
+  <rect x="20" y="50" width="220" height="440" rx="10" fill="#fdf2e9" stroke="#e67e22"/>
+  <text x="130" y="72" text-anchor="middle" font-weight="bold" fill="#a04000">PACK</text>
+  <rect x="38" y="90" width="184" height="50" rx="6" fill="#fff" stroke="#e67e22"/>
+  <text x="130" y="112" text-anchor="middle">4S 18650 holder</text><text x="130" y="130" text-anchor="middle" font-size="12">5 cell-tap leads to BMS</text>
+  <rect x="38" y="175" width="184" height="50" rx="6" fill="#fff" stroke="#e67e22"/>
+  <text x="130" y="197" text-anchor="middle">4S BMS</text><text x="130" y="215" text-anchor="middle" font-size="12">P+ out, P- out</text>
+  <rect x="38" y="260" width="184" height="50" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="130" y="282" text-anchor="middle">Inline fuse</text><text x="130" y="300" text-anchor="middle" font-size="12">first thing after P+</text>
+  <rect x="38" y="345" width="184" height="70" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="130" y="367" text-anchor="middle">Master switch</text><text x="130" y="385" text-anchor="middle" font-size="12">changeover: COM to either</text><text x="130" y="402" text-anchor="middle" font-size="12">OFF/CHARGE or ON/RUN</text>
+  <line x1="130" y1="140" x2="130" y2="175" stroke="#c0392b" stroke-width="3"/>
+  <line x1="130" y1="225" x2="130" y2="260" stroke="#c0392b" stroke-width="3"/>
+  <line x1="130" y1="310" x2="130" y2="345" stroke="#c0392b" stroke-width="3"/>
 
-  <!-- main path -->
-  <rect x="270" y="50" width="200" height="400" rx="10" fill="#fdedec" stroke="#c0392b"/>
-  <text x="370" y="72" text-anchor="middle" font-weight="bold" fill="#922b21">MAIN POWER PATH</text>
-  <rect x="290" y="90" width="160" height="50" rx="6" fill="#fff" stroke="#c0392b"/>
-  <text x="370" y="112" text-anchor="middle">Main fuse</text><text x="370" y="130" text-anchor="middle" font-size="12">ahead of everything</text>
-  <rect x="290" y="170" width="160" height="50" rx="6" fill="#fff" stroke="#c0392b"/>
-  <text x="370" y="192" text-anchor="middle">Power switch</text><text x="370" y="210" text-anchor="middle" font-size="12">rigid frame-mounted holder</text>
-  <rect x="290" y="250" width="160" height="50" rx="6" fill="#fff" stroke="#c0392b"/>
-  <text x="370" y="272" text-anchor="middle">INA226 monitor</text><text x="370" y="290" text-anchor="middle" font-size="12">all robot power passes it</text>
-  <rect x="290" y="330" width="160" height="60" rx="6" fill="#fff" stroke="#c0392b"/>
-  <text x="370" y="352" text-anchor="middle">Original power board</text><text x="370" y="370" text-anchor="middle" font-size="12">VBATT distribution</text>
-  <line x1="370" y1="140" x2="370" y2="170" stroke="#c0392b" stroke-width="3"/>
-  <line x1="370" y1="220" x2="370" y2="250" stroke="#c0392b" stroke-width="3"/>
-  <line x1="370" y1="300" x2="370" y2="330" stroke="#c0392b" stroke-width="3"/>
-  <path d="M232 115 L290 115" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
-  <path d="M232 360 L260 360 L260 125 L290 125" fill="none" stroke="#c0392b" stroke-width="3"/>
+  <!-- charge / run -->
+  <rect x="260" y="50" width="210" height="440" rx="10" fill="#fdedec" stroke="#c0392b"/>
+  <text x="365" y="72" text-anchor="middle" font-weight="bold" fill="#922b21">TWO SWITCH POSITIONS</text>
+  <rect x="278" y="95" width="174" height="80" rx="6" fill="#fff" stroke="#e67e22"/>
+  <text x="365" y="117" text-anchor="middle" font-weight="bold">OFF / CHARGE</text><text x="365" y="137" text-anchor="middle" font-size="13">USB-C 4S charger</text><text x="365" y="155" text-anchor="middle" font-size="12">BAT from switch, GND to P-</text>
+  <rect x="278" y="250" width="174" height="80" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="365" y="272" text-anchor="middle" font-weight="bold">ON / RUN</text><text x="365" y="292" text-anchor="middle" font-size="13">INA226 monitor</text><text x="365" y="310" text-anchor="middle" font-size="12">current in, load side on</text>
+  <path d="M222 370 L240 370 L240 135 L278 135" fill="none" stroke="#e67e22" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M222 385 L250 385 L250 290 L278 290" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <text x="365" y="215" text-anchor="middle" font-size="12" fill="#555">charger never connected to the loads</text>
+  <text x="365" y="232" text-anchor="middle" font-size="12" fill="#555">while the robot runs</text>
+  <rect x="278" y="355" width="174" height="60" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="365" y="378" text-anchor="middle">Monitored VBATT</text><text x="365" y="396" text-anchor="middle" font-size="12">one node, four branches</text>
+  <line x1="365" y1="330" x2="365" y2="355" stroke="#c0392b" stroke-width="3"/>
 
   <!-- branches -->
-  <rect x="490" y="50" width="450" height="400" rx="10" fill="#eaf2f8" stroke="#2874a6"/>
-  <text x="715" y="72" text-anchor="middle" font-weight="bold" fill="#1b4f72">FOUR INDEPENDENT BRANCHES</text>
-  <rect x="510" y="90" width="410" height="68" rx="6" fill="#fff" stroke="#c0392b"/>
-  <text x="715" y="112" text-anchor="middle" font-weight="bold">Drive</text>
-  <text x="715" y="132" text-anchor="middle" font-size="13">VBATT straight to both BTS7960 motor drivers</text>
-  <text x="715" y="149" text-anchor="middle" font-size="12">each driver returns to the star junction</text>
-  <rect x="510" y="170" width="410" height="68" rx="6" fill="#fff" stroke="#2874a6"/>
-  <text x="715" y="192" text-anchor="middle" font-weight="bold">Logic 5 V</text>
-  <text x="715" y="212" text-anchor="middle" font-size="13">made by the original power board: ESP32-S3, C6, driver logic</text>
-  <text x="715" y="229" text-anchor="middle" font-size="12">independent return</text>
-  <rect x="510" y="250" width="410" height="68" rx="6" fill="#fff" stroke="#2874a6"/>
-  <text x="715" y="272" text-anchor="middle" font-weight="bold">Servo 5 V</text>
-  <text x="715" y="292" text-anchor="middle" font-size="13">its own larger buck on an adjustable 5 V line: pan and tilt servos</text>
-  <text x="715" y="309" text-anchor="middle" font-size="12">independent return</text>
-  <rect x="510" y="330" width="410" height="100" rx="6" fill="#fff" stroke="#2874a6"/>
-  <text x="715" y="352" text-anchor="middle" font-weight="bold">Mast 5 V</text>
-  <text x="715" y="372" text-anchor="middle" font-size="13">its own VBATT line up the mast to an independent 5 V buck</text>
-  <text x="715" y="392" text-anchor="middle" font-size="13">on the masthead: camera, display, LiDAR</text>
-  <text x="715" y="414" text-anchor="middle" font-size="12">independent return</text>
-  <path d="M450 360 L470 360 L470 124 L510 124" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
-  <path d="M470 204 L510 204" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
-  <path d="M470 284 L510 284" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
-  <path d="M470 380 L510 380" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="490" y="50" width="450" height="440" rx="10" fill="#eaf2f8" stroke="#2874a6"/>
+  <text x="715" y="72" text-anchor="middle" font-weight="bold" fill="#1b4f72">FOUR BRANCHES FROM THE MONITORED NODE</text>
+  <rect x="510" y="88" width="410" height="82" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="715" y="108" text-anchor="middle" font-weight="bold">Drive (primary power board)</text>
+  <text x="715" y="127" text-anchor="middle" font-size="13">VBATT feeds to both motor drivers, 330 uF bulk capacitor</text>
+  <text x="715" y="146" text-anchor="middle" font-size="12">power board main return: own wire to BMS P-</text>
+  <rect x="510" y="180" width="410" height="68" rx="6" fill="#fff" stroke="#2874a6"/>
+  <text x="715" y="200" text-anchor="middle" font-weight="bold">Logic 5 V</text>
+  <text x="715" y="219" text-anchor="middle" font-size="13">existing logic buck on the power board: S3, C6, driver logic</text>
+  <text x="715" y="238" text-anchor="middle" font-size="12">returns through the power board ground bank</text>
+  <rect x="510" y="258" width="410" height="96" rx="6" fill="#fff" stroke="#2874a6"/>
+  <text x="715" y="278" text-anchor="middle" font-weight="bold">Servo 5 V</text>
+  <text x="715" y="297" text-anchor="middle" font-size="13">dedicated adjustable buck, own pair to the servo bank, 680 uF</text>
+  <text x="715" y="316" text-anchor="middle" font-size="12">buck input return: own wire to BMS P-</text>
+  <text x="715" y="335" text-anchor="middle" font-size="12">servo return runs separately to the buck output, not the ground bank</text>
+  <rect x="510" y="364" width="410" height="108" rx="6" fill="#fff" stroke="#2874a6"/>
+  <text x="715" y="384" text-anchor="middle" font-weight="bold">Mast</text>
+  <text x="715" y="403" text-anchor="middle" font-size="13">own VBATT connector on the power board, up the mast</text>
+  <text x="715" y="422" text-anchor="middle" font-size="13">masthead board makes local 5 V, 470 uF</text>
+  <text x="715" y="441" text-anchor="middle" font-size="12">return crosses to the power board ground bank</text>
+  <text x="715" y="459" text-anchor="middle" font-size="12">regulator details: reported, not yet traced</text>
+  <path d="M452 385 L475 385 L475 129 L510 129" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M475 214 L510 214" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M475 306 L510 306" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M475 418 L510 418" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="475" y1="129" x2="475" y2="418" stroke="#c0392b" stroke-width="3"/>
 
   <!-- star ground -->
-  <rect x="250" y="520" width="460" height="72" rx="36" fill="#222"/>
-  <text x="480" y="548" text-anchor="middle" fill="#fff" font-weight="bold">STAR GROUND</text>
-  <text x="480" y="569" text-anchor="middle" fill="#fff" font-size="12">insulated return junction fed from the BMS P- output</text>
-  <path d="M135 450 L135 556 L250 556" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
-  <path d="M370 450 L370 520" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
-  <path d="M715 450 L715 556 L710 556" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
-  <text x="40" y="500" font-size="12" fill="#444">Red: battery voltage. Dark lines: returns to the star point.</text>
-  <text x="40" y="518" font-size="12" fill="#444">Cell negative goes only to the BMS.</text>
+  <rect x="230" y="545" width="500" height="80" rx="40" fill="#222"/>
+  <text x="480" y="574" text-anchor="middle" fill="#fff" font-weight="bold">STAR GROUND: BMS P-</text>
+  <text x="480" y="595" text-anchor="middle" fill="#fff" font-size="12">four direct returns land here: charger GND, power board main GND,</text>
+  <text x="480" y="611" text-anchor="middle" fill="#fff" font-size="12">servo buck input return, INA226 V-. Cell negative goes only to the BMS.</text>
+  <path d="M130 490 L130 585 L230 585" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
+  <path d="M365 490 L365 545" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
+  <path d="M715 490 L715 585 L730 585" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#g)"/>
 </svg>
