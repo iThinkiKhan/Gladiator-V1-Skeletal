@@ -20,7 +20,7 @@ This is **Gladiator V1**: the first complete build, and the reason for the name.
 - **Head:** a printed mast, a belt-driven pan stage and a servo tilt yoke (two SG90 servos). It carries a LiDAR, an ESP32-CAM and a small ST7789 display that shows a face and status.
 - **Control:** phone over Wi-Fi or BLE. A handheld controller built for it lives in a companion project: [Universal-Robotics-Remote](https://github.com/iThinkiKhan/Universal-Robotics-Remote).
 
-How it got here (the early frame, rails, deck and mast iterations) is told in the historical repository [Gladiator](https://github.com/iThinkiKhan/Gladiator).
+How it got here (the early frame, rails, deck and mast iterations) is told in the historical V0.5 repository [Gladiator-V0.5](https://github.com/iThinkiKhan/Gladiator-V0.5).
 
 ## What is in this repository
 
