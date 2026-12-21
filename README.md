@@ -15,8 +15,8 @@ This is **Gladiator V1**: the first complete build, and the reason for the name.
 
 **1. A power system built properly** ([details](docs/POWER.md))
 
-- **Three separate power domains:** the always-live pack and charging side, switched drive power through a fuse and a power monitor, and a regulated 5 V rail for logic, servos and the masthead.
-- **A single star ground** at the BMS output. Every return meets at one point.
+- **Isolated supplies.** One fuse, one switch and one power monitor feed everything, then four independent branches: drive, logic 5 V, a larger adjustable servo buck, and a separate battery line up the mast to its own 5 V buck. Each has an independent return.
+- **A single star ground** at the BMS output. Every independent return meets at one point.
 - **Charging with the switch off.** A USB-C 4S charger and BMS in a printed under-deck cassette charge the pack in place while the robot is completely off.
 - **Reliable switch-on.** The switch is in a rigid holder bolted to the frame.
 - **Serviceable.** Every board in the cassette sits on heat-set inserts and screws and can come out on its own.
@@ -47,7 +47,7 @@ How it got here (the early frame, rails, deck and mast iterations) is told in th
 | [`cad/stl/`](cad/stl) | Every printed part on the finished robot, as STL, grouped into `chassis/`, `power-cassette/`, `mast/` and `head/`. |
 | [`cad/reference-model/`](cad/reference-model) | The full FreeCAD assembly of the robot (parts, electronics, wiring envelopes). |
 | [`firmware/`](firmware) | PlatformIO source for the S3 (`src/`), the C6 gateway (`gateway/`) and the ESP32-CAM head (`cam/`), the shared protocol headers (`shared/`), host tests and bench tools. |
-| [`docs/POWER.md`](docs/POWER.md) | The power system: three domains, star ground, charging, switch, masthead power. |
+| [`docs/POWER.md`](docs/POWER.md) | The power system: isolated supplies, star ground, charging, switch, masthead power. |
 | [`docs/DRIVING_AND_BALANCE.md`](docs/DRIVING_AND_BALANCE.md) | Mast balance and the assisted-driving firmware. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the system fits together and why. |
 | [`docs/PARTS.md`](docs/PARTS.md) | Printed-part list with what each does, and the parts you have to buy. |

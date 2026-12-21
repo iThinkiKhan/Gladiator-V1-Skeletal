@@ -4,11 +4,11 @@ Values below come from the firmware source (`firmware/src/BoardConfig.h`) and be
 
 ## Power
 
-The full power design (three domains, star ground, charging, switch) is in [`POWER.md`](POWER.md). The notes below are the wiring details.
+The full power design (isolated branches, star ground, charging, switch) is in [`POWER.md`](POWER.md). The notes below are the wiring details.
 
-- Open 4 x 18650 holder (series), with a battery-management board, a USB-C charger module (charges in place through a port at the front) and XT30 power connectors, all in the under-deck power cassette. Power switch and fuse in the battery lead (fuse rating not recorded here: size it for your motors and drivers).
+- Open 4 x 18650 holder (series), with a battery-management board, a USB-C charger module (charges in place through a port at the front) and XT30 power connectors, all in the under-deck power cassette. The main fuse sits ahead of the power switch and the INA226, so it protects everything (rating not recorded here: size it for your motors and drivers).
 - Motor power goes to the BTS7960 boards directly from battery voltage. Never power the motors from USB.
-- A buck converter in the power cassette makes the 5 V servo rail (its model and rating are not recorded in the project files: pick one that covers both servos stalling plus the logic). The S3 ground, both driver logic grounds and the battery ground **must be common**.
+- The servos have their own larger buck converter in the power cassette, on an adjustable 5 V line with its own fuse and an independent return (model and rating not recorded: pick one that covers both servos stalling). The logic 5 V is made by the original power board, also with an independent return. The masthead has its own battery-voltage line and its own 5 V buck. All returns meet at the star ground (BMS P-), so logic grounds are common at that one point and nowhere else. See [`POWER.md`](POWER.md).
 - An INA226 with a 0.002 ohm shunt, also in the cassette, monitors battery voltage and current. Its I2C address is auto-detected over 0x40-0x4F.
 
 ## Motor drivers (S3 GPIO)
@@ -41,7 +41,7 @@ The on-board WS2812 on GPIO48 reports reset reason, armed/driving state, bus fau
 
 SPI display wired to the camera board: DC on GPIO2, MOSI on GPIO13, CS on GPIO15, SCLK on GPIO14. **DC on GPIO12 gave a blank display**; GPIO2 fixed it. Notes in `firmware/docs/`.
 
-Two SG90 servos (pan and tilt) run from the 5 V rail, with a bulk capacitor on the head board. The matrix LiDAR (SEN0628) sits on the head and uses I2C. Power and I2C for the head are run up the mast on a small bus bar.
+Two SG90 servos (pan and tilt) run from the servo buck, with a bulk capacitor on the head board. The matrix LiDAR (SEN0628) sits on the head and uses I2C. Battery voltage for the masthead buck and the I2C pair are run up the mast, and the masthead distribution board shares out the 5 V, GND, SCL and SDA.
 
 ## Things that bit us
 
