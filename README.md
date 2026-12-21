@@ -4,7 +4,7 @@
 
 A small, low-cost, tracked robot with a pan/tilt sensor head, a camera and a face display, driven from a phone. Mostly 3D printed, built on a cheap aluminium tank chassis, and run by three ESP32 boards.
 
-This is **Gladiator V1**: the first complete build, and the reason for the name. It is built *skeletally*: everything is built up from the deck of a bare aluminium chassis (rails, deck, mounts, mast), with the power system slung underneath. It works, it is documented here, and it is released as a **proof of concept for other makers**. It is not a step-by-step build guide. It gives you the design, the printable parts, the firmware and the reasoning, and expects you to be comfortable with CAD, soldering and embedded code.
+This is **Gladiator V1**: the first complete build, and the reason for the name. It is designed and built from the deck up, with the power system slung underneath. It works, it is documented here, and it is released as a **proof of concept for other makers**. It is not a step-by-step build guide. It gives you the design, the printable parts, the firmware and the reasoning, and expects you to be comfortable with CAD, soldering and embedded code.
 
 | | |
 |---|---|
