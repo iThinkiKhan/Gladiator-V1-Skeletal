@@ -29,6 +29,14 @@ This is **Gladiator V1**: the first complete build, and the reason for the name.
 - **Anti-tip drive control.** Soft-start ramps, slower reversals and ramp-down on release keep a top-heavy robot upright.
 - **Three drive modes.** Manual, Assisted (IMU heading hold, turn control, tilt-limited speed, straight-line trim) and Precision for slow careful moves.
 
+**3. A face on the mast** ([see it](docs/SCREEN.md))
+
+The head's colour screen shows the robot's mood and health: ready, scanning, engaged, alert and hello faces, and plain-language status pages for faults. The images are renders from the real firmware renderer.
+
+| | | |
+|---|---|---|
+| ![ready](docs/images/screen/ready.gif) | ![engaged](docs/images/screen/engaged.gif) | ![alert](docs/images/screen/alert.gif) |
+
 ## What it is
 
 - **Drive:** two geared motors on a tracked aluminium chassis, each driven by a BTS7960 H-bridge board, powered from an open 4 x 18650 holder with a printed under-deck power cassette (BMS, USB-C charger, power monitor and servo buck).
@@ -49,6 +57,7 @@ How it got here (the early frame, rails, deck and mast iterations) is told in th
 | [`firmware/`](firmware) | PlatformIO source for the S3 (`src/`), the C6 gateway (`gateway/`) and the ESP32-CAM head (`cam/`), the shared protocol headers (`shared/`), host tests and bench tools. |
 | [`docs/POWER.md`](docs/POWER.md) | The power system: isolated supplies, star ground, charging, switch, masthead power. |
 | [`docs/DRIVING_AND_BALANCE.md`](docs/DRIVING_AND_BALANCE.md) | Mast balance and the assisted-driving firmware. |
+| [`docs/SCREEN.md`](docs/SCREEN.md) | The masthead screen: faces and status pages. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the system fits together and why. |
 | [`docs/PARTS.md`](docs/PARTS.md) | Printed-part list with what each does, and the parts you have to buy. |
 | [`docs/ELECTRONICS.md`](docs/ELECTRONICS.md) | Pin map, power and I2C notes, head wiring. |
