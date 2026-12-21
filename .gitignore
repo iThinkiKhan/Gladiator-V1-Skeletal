@@ -1,0 +1,9 @@
+.pio/
+build-output/
+__pycache__/
+*.pyc
+firmware/shared/secrets.h
+firmware/platformio_local.ini
+firmware/cam/src/LocalConfig.h
+*.gcode
+*.bgcode
