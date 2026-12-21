@@ -20,7 +20,7 @@ The schematic is [`electronics/power-rebuild/`](../electronics/power-rebuild) (K
 | **Drive** | Battery voltage on the primary power board (a reworked "PDB V2") | Both BTS7960 motor drivers, with a 330 uF / 25 V bulk capacitor | The power board's main return, its own wire to BMS P- |
 | **Logic 5 V** | The existing logic buck on the power board, retained | ESP32-S3, XIAO C6 and driver logic | Through the power board's shared ground bank |
 | **Servo 5 V** | A dedicated adjustable buck, with its own pair of wires to a servo bank on the power board | Pan and tilt servos, with a 680 uF / 16 V capacitor | The buck's input return goes straight to BMS P-. The servo return runs separately to the buck output, not into the shared ground bank |
-| **Mast** | A new battery-voltage connector on the power board, carried up the mast | The masthead board, which makes its own local 5 V (470 uF / 16 V) for the camera, display and LiDAR | Crosses to the power board's shared ground bank |
+| **Mast** | A new battery-voltage and GND connector (JST) on the power board, carried up the mast to the masthead buck | The masthead board, which makes its own local 5 V (with a 470 uF / 16 V capacitor) for the camera, display and LiDAR | Independent masthead ground |
 
 Why split it this way: a servo stall, a motor start or a radio burst on one branch cannot sag or inject noise into another, and the servo supply can be tuned to the servos without touching the logic.
 
@@ -29,7 +29,7 @@ Why split it this way: a servo stall, a motor start or a radio burst on one bran
 The BMS P- output is the single ground point. **Four direct returns** land on it:
 
 1. the charger GND,
-2. the power board's main GND (which also carries drive, logic and the mast return),
+2. the power board's main GND (which also carries the drive and logic returns),
 3. the servo buck's input return,
 4. the INA226's V- sense return.
 
@@ -49,7 +49,7 @@ The switch sits in a rigid holder with a two-screw keeper, mounted on the foot o
 
 ## Masthead power
 
-The mast gets its own battery-voltage line from a dedicated connector on the power board. The masthead board converts it to local 5 V and feeds the camera, display and LiDAR. The I2C pair shares the mast cable. Servo power comes from the separate servo buck, not from the mast. The former 5 V mast connector on the power board is now a spare.
+The mast is fed from a new battery-voltage and GND JST on the primary power board. The masthead buck converts it to local 5 V, with a 470 uF capacitor across the local rails, and the masthead ground is independent of the other branches. It feeds the camera, display and LiDAR. The I2C pair shares the mast cable. Servo power comes from the separate servo buck, not from the mast. The former 5 V mast connector on the power board is now a spare.
 
 ## Monitoring
 
@@ -57,6 +57,6 @@ An INA226 current monitor sits after the switch and measures battery voltage and
 
 ## What is not recorded here
 
-- Fuse rating and the buck models and ratings (logic, servo, mast) are not recorded in the schematic or the project files. Size them for your own build. The servo buck is adjustable: set it to what your servos allow (the design notes propose 5.00 V, conditional on the servo rating).
-- The schematic is a model built from the builder's reports and photos, dated 13-14 December 2026. Connector cavity order, the INA226 module's logic header and shunt rating, and the masthead regulator and its return path are marked as unverified on the sheet.
+- The main inline fuse is currently 5 A (builder's report). Buck models and ratings (logic, servo, mast) are not recorded in the schematic or the project files. Size the fuse and the converters for your own build. The servo buck is adjustable: set it to what your servos allow (the design notes propose 5.00 V, conditional on the servo rating).
+- The schematic is a model built from the builder's reports and photos, dated 13-14 December 2026. Connector cavity order, the INA226 module's logic header and shunt rating, and the masthead regulator are marked as unverified on the sheet.
 - No formal load test, temperature log or runtime figure is published.
