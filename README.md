@@ -1,6 +1,6 @@
 # Gladiator-V1-Skeletal
 
-*Gladiator V1.*
+*Gladiator V1. Completed and frozen on 21 December 2026 as [v1.0.0](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal/releases/tag/v1.0.0). This repository is read-only; new work happens elsewhere.*
 
 A small, low-cost, tracked robot with a pan/tilt sensor head, a camera and a face display, driven from a phone. Mostly 3D printed, built on a cheap aluminium tank chassis, and run by three ESP32 boards.
 
@@ -84,4 +84,4 @@ A tracked robot with 18650 cells, geared motors and high-current drivers can sta
 - Firmware and tools: [MIT](LICENSE).
 - CAD, STL files, photos and documentation: [CC BY-SA 4.0](LICENSE-HARDWARE.md). Use them, change them, share them under the same terms, and credit this project.
 
-Made by Jim. Contributions, forks and questions are welcome.
+Made by Jim. This version is finished, so forks are welcome but changes are no longer taken here.

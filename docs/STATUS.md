@@ -2,6 +2,10 @@
 
 Gladiator V1 is **complete as a design and as a working robot**. Photos in the README show the finished state.
 
+**Frozen on 21 December 2026 as v1.0.0.** The files stay as they are from here on.
+
+Firmware source versions in this release: S3 Mast operator v27 (manual, assisted and precision drive modes), C6 gateway 2.4.39, camera head masthead 1.4.9.
+
 ## Works
 
 - Driving from a phone (Wi-Fi via the C6, or BLE or the recovery page via the S3), with dead-man, arming and power-level limits.
